@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html data-ux-project="wayline" lang="en" data-theme="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wayline OS — EV cockpit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/projects/wayline.css">
+<link rel="stylesheet" href="../../css/shared/shell.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+</head>
+<body>
+<div class="chrome">
+  <h1><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 22 11 6l6 12 4-6 4 10" fill="none" stroke="#FF5A1F" stroke-width="3" stroke-linejoin="round"/></svg>Wayline OS 3</h1>
+  <div class="tg" role="group" aria-label="Lighting"><button aria-pressed="true" data-th="day">Day</button><button aria-pressed="false" data-th="night">Night</button></div>
+  <div class="tg" role="group" aria-label="Vehicle state"><button aria-pressed="true" data-st="drive">Driving</button><button aria-pressed="false" data-st="park">Parked · charging</button></div>
+</div>
+
+<main class="dash" id="dash" aria-label="Centre display">
+  <section class="cluster" aria-label="Driver information">
+    <div class="prnd" aria-label="Gear: Drive"><span>P</span><span>R</span><span>N</span><b>D</b></div>
+    <div class="speed"><b id="spd">94</b><span>KM/H</span><span class="limit" aria-label="Speed limit 110">110</span></div>
+    <div class="next" aria-label="Next turn in 2.4 kilometres: keep left for A1"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M24 36V18L14 8M14 8v9M14 8h9" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></svg><div><b>2.4 km</b><div>Keep left · A1 Sousse</div></div></div>
+    <div class="batt"><div class="row"><span>Battery</span><b id="pct">58%</b></div><div class="bar" id="bar" aria-hidden="true"></div><div class="row" style="color:var(--ink-2)"><span>Range</span><span><b style="color:var(--ink)">231</b> km · ±18</span></div></div>
+    <div class="adas"><span class="on">● Lane keep</span><span class="on">● Adaptive cruise 110</span><span>Driver alert</span></div>
+  </section>
+
+  <section class="mapc" aria-label="Route map">
+    <canvas id="route" role="img" aria-label="3D route from Tunis to Sfax with two charging stops"></canvas>
+    <div class="eta"><span class="chip">Arrive <b>13:52</b></span><span class="chip"><b>184</b> km left</span><span class="chip" style="border-color:var(--sig)">⚡ 1 charge · 18 min</span></div>
+    <div class="va" id="va" role="status"><span class="w" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="vt">"Find a quieter charger with a café"</span></div>
+  </section>
+
+  <section class="trip" aria-labelledby="trip-h">
+    <h2 id="trip-h">Trip · Tunis → Sfax</h2>
+    <ol class="stops" id="stops"></ol>
+    <p style="font-size:13px;color:var(--ink-2)">Bars show arrival charge with today's wind and 31°C. The line is the best guess; the band is the likely range.</p>
+  </section>
+
+  <div class="park" aria-label="Parked, charging">
+    <div><div style="font-weight:600;color:var(--ink-2)">Charging at Enfidha Hub · 150 kW</div><div class="big" id="pbig">64%</div><div class="cbar" aria-hidden="true"><i id="pbar"></i></div><p style="margin-top:10px">Ready to leave at <b>12:58</b> with enough for Sfax + 20% reserve.</p></div>
+    <ul><li><span>Added</span><b>+21 kWh</b></li><li><span>Cost</span><b>13.40 TND</b></li><li><span>Time left</span><b>9 min</b></li><li><span>Cabin</span><b>Pre-cooling to 22°</b></li></ul>
+  </div>
+</main>
+
+<nav class="dockbar" aria-label="Quick controls">
+  <div class="dk temp"><button aria-label="Driver temperature down" data-d="-1">−</button><b id="tmp" aria-live="polite">21.5°</b><button aria-label="Driver temperature up" data-d="1">+</button></div>
+  <button class="dk on" aria-pressed="true">❄ A/C</button>
+  <button class="dk" aria-pressed="false">Seat heat</button>
+  <button class="dk" aria-pressed="false">Defrost</button>
+  <button class="dk" aria-pressed="false">▶ Radio · 94.9 FM</button>
+  <button class="dk" id="mic" aria-pressed="false">🎙 Voice</button>
+</nav>
+<div class="note"><span>Every glance under 2 s: one number per tile</span><span>Touch targets 56 px minimum</span><span>Night mode: no pure white, orange only for alerts</span></div>
+
+<script src="../../js/projects/wayline.js"></script>
+<script src="../../js/data/projects.js"></script>
+<script src="../../js/components/shell.js"></script>
+</body>
+</html>

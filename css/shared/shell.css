@@ -1,0 +1,255 @@
+/* ==========================================================================
+   Shared site shell — loaded by the hub and by every project page.
+   Everything here is namespaced (ux-*) or scoped to html[data-ux-*] so it
+   never changes how a project's own components look.
+   ========================================================================== */
+
+/* ---------- Page transition curtain (pure CSS, needs no JavaScript) ---------- */
+html[data-ux-project] body::after,
+html[data-ux-page] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  background: #191917;
+  pointer-events: none;
+  clip-path: inset(0 0 0 0);
+  animation: ux-uncover .7s cubic-bezier(.76, 0, .24, 1) .08s forwards;
+}
+html.ux-leaving body::after {
+  animation: ux-cover .34s cubic-bezier(.76, 0, .24, 1) forwards;
+}
+@keyframes ux-uncover {
+  to { clip-path: inset(0 0 100% 0); visibility: hidden; }
+}
+@keyframes ux-cover {
+  from { clip-path: inset(100% 0 0 0); visibility: visible; }
+  to { clip-path: inset(0 0 0 0); visibility: visible; }
+}
+
+/* ---------- Theme hooks (values set per project by shell.js) ---------- */
+:root {
+  --ux-accent: #191917;
+  --ux-on-accent: #F2EFE9;
+  --ux-ink: #191917;
+  --ux-surface: #F2EFE9;
+  --ux-line: #191917;
+  --ux-font: "Space Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --ux-radius: 12px;
+  --ux-ease: cubic-bezier(.2, .8, .2, 1);
+}
+
+/* ---------- Collection navigation pill (project pages) ---------- */
+.ux-shell {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 2147482000;
+  direction: ltr;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 5px;
+  margin: 0;
+  background: rgba(25, 25, 23, .92);
+  color: #F2EFE9;
+  border: 1px solid rgba(242, 239, 233, .14);
+  border-radius: 999px;
+  font: 500 12px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: .01em;
+  box-shadow: 0 14px 34px -14px rgba(0, 0, 0, .55);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  animation: ux-pill-in .7s var(--ux-ease) .55s backwards;
+}
+.ux-shell * { box-sizing: border-box; }
+.ux-shell a {
+  color: inherit;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 34px;
+  min-width: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  transition: background-color .2s, transform .2s var(--ux-ease);
+}
+.ux-shell a:hover { background: rgba(242, 239, 233, .14); }
+.ux-shell a:active { transform: scale(.94); }
+.ux-shell a:focus-visible { outline: 2px solid #FFD400; outline-offset: 1px; }
+.ux-shell a.ux-step { padding: 0; width: 34px; }
+.ux-shell svg { flex: none; display: block; }
+.ux-shell .ux-where {
+  display: inline-flex;
+  gap: 6px;
+  align-items: baseline;
+  padding: 0 6px;
+  white-space: nowrap;
+  color: rgba(242, 239, 233, .72);
+}
+.ux-shell .ux-where b { color: #F2EFE9; font-weight: 700; }
+.ux-shell .ux-copy { padding: 0 10px 0 4px; font: inherit; white-space: nowrap; color: rgba(242, 239, 233, .72); }
+.ux-shell .ux-sep { width: 1px; height: 18px; background: rgba(242, 239, 233, .2); margin: 0 4px; }
+@keyframes ux-pill-in { from { opacity: 0; transform: translateY(16px) scale(.96); } }
+
+/* keep clear of Pulsegrid's bottom tab bar on phones */
+@media (max-width: 700px) {
+  html[data-ux-project="pulsegrid"] .ux-shell { bottom: 84px; }
+}
+@media (max-width: 560px) {
+  .ux-shell .ux-where { display: none; }
+  .ux-shell .ux-sep { display: none; }
+}
+@media (max-width: 380px) {
+  .ux-shell .ux-home-label { display: none; }
+  .ux-shell a.ux-home { padding: 0; width: 34px; }
+}
+@media print { .ux-shell, .ux-toasts { display: none !important; } }
+
+/* ---------- Section reveal ---------- */
+.ux-reveal { animation: ux-rise .8s var(--ux-ease) backwards; animation-delay: var(--ux-d, 0s); }
+.ux-reveal.ux-fade { animation-name: ux-fadein; }
+@keyframes ux-rise { from { opacity: 0; transform: translateY(22px); } }
+@keyframes ux-fadein { from { opacity: 0; } }
+
+/* ---------- Attention flash after jumping to a section ---------- */
+.ux-flash { animation: ux-flash 1.3s ease-out; }
+@keyframes ux-flash {
+  0% { outline: 3px solid var(--ux-accent); outline-offset: 0; }
+  100% { outline: 3px solid transparent; outline-offset: 10px; }
+}
+
+/* ---------- Toasts ---------- */
+.ux-toasts {
+  position: fixed;
+  left: 50%;
+  top: 18px;
+  transform: translateX(-50%);
+  z-index: 2147482500;
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  pointer-events: none;
+}
+.ux-toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px 11px 12px;
+  background: var(--ux-ink);
+  color: var(--ux-surface);
+  border-radius: min(var(--ux-radius), 14px);
+  font: 600 14px/1.35 var(--ux-font);
+  box-shadow: 0 16px 36px -16px rgba(0, 0, 0, .6);
+  opacity: 0;
+  transform: translateY(-14px) scale(.97);
+  transition: opacity .3s var(--ux-ease), transform .4s var(--ux-ease);
+}
+.ux-toast::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--ux-accent);
+  box-shadow: 0 0 0 2px var(--ux-surface);
+}
+.ux-toast.ux-in { opacity: 1; transform: none; }
+.ux-toast.ux-out { opacity: 0; transform: translateY(-8px) scale(.98); }
+
+/* ---------- Dialogs ---------- */
+dialog.ux-modal {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(480px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100vh - 32px);
+  height: fit-content;
+  overflow: auto;
+  padding: 0;
+  border: 1.5px solid var(--ux-line);
+  border-radius: var(--ux-radius);
+  background: var(--ux-surface);
+  color: var(--ux-ink);
+  font: 15px/1.5 var(--ux-font);
+  box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .55);
+}
+dialog.ux-modal[open] { animation: ux-modal-in .38s var(--ux-ease); }
+dialog.ux-modal.ux-closing { animation: ux-modal-out .18s ease-in forwards; }
+dialog.ux-modal::backdrop { background: rgba(12, 12, 12, .5); animation: ux-fadein .3s; }
+dialog.ux-modal.ux-closing::backdrop { opacity: 0; transition: opacity .18s; }
+@keyframes ux-modal-in { from { opacity: 0; transform: translateY(18px) scale(.97); } }
+@keyframes ux-modal-out { to { opacity: 0; transform: translateY(10px) scale(.98); } }
+.ux-modal * { box-sizing: border-box; }
+.ux-modal-h { display: flex; align-items: flex-start; gap: 12px; padding: 20px 20px 0; }
+.ux-modal-h h2 { flex: 1; margin: 0; font: 700 20px/1.25 var(--ux-font); letter-spacing: -.01em; color: inherit; }
+.ux-x {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  margin: -6px -8px 0 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font: 400 22px/1 var(--ux-font);
+  cursor: pointer;
+  transition: background-color .2s;
+}
+.ux-x:hover { background: color-mix(in srgb, var(--ux-ink) 10%, transparent); }
+.ux-modal-b { padding: 10px 20px 4px; }
+.ux-modal-b p { margin: 0 0 10px; }
+.ux-modal-f { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; padding: 16px 20px 20px; }
+.ux-btn {
+  border: 1.5px solid var(--ux-ink);
+  background: transparent;
+  color: var(--ux-ink);
+  border-radius: calc(var(--ux-radius) / 2 + 4px);
+  padding: 9px 16px;
+  font: 700 14px/1.2 var(--ux-font);
+  cursor: pointer;
+  transition: transform .18s var(--ux-ease), background-color .2s, box-shadow .2s;
+}
+.ux-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 14px -8px rgba(0, 0, 0, .45); }
+.ux-btn:active { transform: translateY(0) scale(.98); }
+.ux-btn.ux-pri { background: var(--ux-accent); border-color: var(--ux-accent); color: var(--ux-on-accent); }
+.ux-btn:focus-visible, .ux-x:focus-visible { outline: 3px solid var(--ux-accent); outline-offset: 2px; }
+.ux-field { display: grid; gap: 6px; margin-bottom: 12px; }
+.ux-field label { font: 700 13px/1.2 var(--ux-font); }
+.ux-field input, .ux-field select, .ux-field textarea {
+  width: 100%;
+  border: 1.5px solid var(--ux-line);
+  border-radius: calc(var(--ux-radius) / 2 + 2px);
+  padding: 10px 12px;
+  background: var(--ux-surface);
+  color: var(--ux-ink);
+  font: 15px/1.4 var(--ux-font);
+}
+.ux-field textarea { min-height: 90px; resize: vertical; }
+.ux-field input:focus, .ux-field select:focus, .ux-field textarea:focus { outline: 3px solid color-mix(in srgb, var(--ux-accent) 45%, transparent); outline-offset: 1px; }
+.ux-rows { display: grid; gap: 0; margin: 4px 0 8px; }
+.ux-rows div { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px dashed color-mix(in srgb, var(--ux-ink) 22%, transparent); }
+.ux-rows div:last-child { border-bottom: 0; }
+.ux-rows span { opacity: .72; }
+.ux-rows b { text-align: right; }
+.ux-note { font-size: 13px; opacity: .75; }
+.ux-pre { white-space: pre-wrap; font: 13px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: color-mix(in srgb, var(--ux-ink) 6%, var(--ux-surface)); border-radius: 8px; padding: 12px; margin: 0; max-height: 46vh; overflow: auto; }
+
+/* ---------- Small helpers used by enhancements ---------- */
+.ux-collapsing { overflow: hidden; transition: height .35s var(--ux-ease), opacity .25s, padding .35s var(--ux-ease); }
+.ux-new { animation: ux-new 1.6s ease-out; }
+@keyframes ux-new { from { background-color: color-mix(in srgb, var(--ux-accent) 18%, transparent); } }
+.ux-sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html[data-ux-project] body::after,
+  html[data-ux-page] body::after { display: none; }
+  .ux-shell, .ux-reveal, .ux-flash, dialog.ux-modal[open], .ux-new { animation: none !important; }
+  .ux-toast, .ux-btn, .ux-shell a { transition: none !important; }
+}

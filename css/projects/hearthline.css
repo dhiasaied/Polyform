@@ -1,0 +1,80 @@
+:root{--paper:#FFFDF8;--butter:#FCEFC7;--plum:#5B2A4C;--plum-2:#7A4468;--sage:#8FA98F;--sage-d:#3E5C3E;--ink:#2B1D27;--muted:#6B5A64;--line:#EADFCF;--alert:#B3261E;--fs:1}
+*{box-sizing:border-box;margin:0}
+html{font-size:calc(16px * var(--fs))}
+body{font:1rem/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+:focus-visible{outline:3px solid var(--plum);outline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3{font-family:"Literata",Georgia,serif;font-weight:600}
+.top{display:flex;align-items:center;gap:20px;padding:18px clamp(16px,4vw,40px);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.logo{display:flex;gap:10px;align-items:center;font:600 1.4rem "Literata";color:var(--plum)}
+.views{display:flex;gap:4px;background:var(--butter);border-radius:999px;padding:4px;margin-inline-start:auto}
+.views button{border:0;background:none;padding:8px 16px;border-radius:999px;font-weight:700}
+.views button[aria-pressed=true]{background:var(--plum);color:#fff}
+.textsize{display:flex;align-items:center;gap:6px;font-size:.9rem}
+.textsize button{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--plum);background:var(--paper);font-weight:700}
+.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(360px,1fr);gap:32px;padding:28px clamp(16px,4vw,40px) 48px;max-width:1440px;margin:0 auto}
+.only-family .tablet-col{display:none}.only-family .layout{grid-template-columns:1fr}
+.only-tablet .family-col{display:none}.only-tablet .layout{grid-template-columns:1fr;justify-items:center}
+/* family */
+.hello{display:flex;gap:20px;align-items:center;margin-bottom:24px;flex-wrap:wrap}
+.portrait{width:84px;height:84px;border-radius:50%;background:var(--butter);border:3px solid var(--plum);display:grid;place-items:center;font:600 2rem "Literata";color:var(--plum);position:relative}
+.portrait i{position:absolute;bottom:2px;right:2px;width:20px;height:20px;border-radius:50%;background:var(--sage-d);border:3px solid var(--paper)}
+.hello h1{font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.15}
+.hello p{color:var(--muted)}
+.status{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:28px}
+.st{background:var(--butter);border-radius:20px;padding:16px 18px}
+.st.ok{background:#E4ECE2}
+.st small{display:block;color:var(--muted);font-size:.85rem}
+.st b{font-size:1.25rem}
+.cols{display:grid;grid-template-columns:1.2fr 1fr;gap:24px}
+.box{border:1.5px solid var(--line);border-radius:22px;padding:20px;background:#fff}
+.box h2{font-size:1.25rem;margin-bottom:14px;display:flex;justify-content:space-between;align-items:baseline}
+.box h2 small{font:400 .85rem "Atkinson Hyperlegible";color:var(--muted)}
+.timeline{list-style:none;padding:0;position:relative}
+.timeline::before{content:"";position:absolute;left:52px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.ev{display:grid;grid-template-columns:44px 18px 1fr;gap:10px;padding:8px 0;align-items:start}
+.ev time{font-weight:700;font-size:.9rem;padding-top:2px}
+.ev .dot{width:18px;height:18px;border-radius:50%;border:3px solid var(--line);background:#fff;margin-top:3px;z-index:1}
+.ev.done .dot{background:var(--sage-d);border-color:var(--sage-d)}
+.ev.now .dot{border-color:var(--plum);background:var(--butter)}
+.ev.flag .dot{background:var(--alert);border-color:var(--alert)}
+.ev b{display:block}
+.ev p{color:var(--muted);font-size:.92rem}
+.new{animation:pop .6s}
+@keyframes pop{from{background:var(--butter)}to{background:transparent}}
+.tasks{list-style:none;padding:0;display:grid;gap:8px}
+.task{display:grid;grid-template-columns:28px 1fr 36px;gap:10px;align-items:center;padding:10px;border-radius:14px;background:var(--paper);border:1px solid var(--line)}
+.task input{width:22px;height:22px;accent-color:var(--plum)}
+.task.done span{text-decoration:line-through;color:var(--muted)}
+.who{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.85rem;color:#fff}
+.meds{width:100%;border-collapse:collapse;font-size:.95rem}
+.meds th{font-size:.8rem;color:var(--muted);text-align:center;padding:6px;font-weight:700}
+.meds th:first-child{text-align:left}
+.meds td{padding:8px 6px;border-top:1px solid var(--line);text-align:center}
+.meds td:first-child{text-align:left}
+.pill{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);font-size:.8rem}
+.pill.y{background:var(--sage-d);border-color:var(--sage-d);color:#fff}
+.pill.w{border-color:var(--plum);border-style:dashed}
+.circle{display:flex;gap:10px;flex-wrap:wrap}
+.person{display:flex;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px 12px 4px 4px;font-size:.9rem}
+/* tablet */
+.tablet-col{position:sticky;top:20px;align-self:start}
+.tablet{width:min(460px,100%);aspect-ratio:3/4;background:var(--ink);border-radius:36px;padding:16px;}
+.ts{background:var(--butter);border-radius:22px;height:100%;padding:24px;display:flex;flex-direction:column;gap:16px}
+.ts .clock{font:600 4.4rem/1 "Literata";color:var(--plum)}
+.ts .date{font-size:1.4rem;font-weight:700}
+.ts .nxt{background:var(--paper);border-radius:18px;padding:14px 16px;font-size:1.25rem;border:2px solid var(--plum)}
+.ts .nxt small{display:block;font-size:1rem;color:var(--muted)}
+.tb{border:0;border-radius:22px;min-height:88px;font:700 1.45rem "Atkinson Hyperlegible";display:flex;align-items:center;gap:16px;padding:0 22px;text-align:left}
+.tb svg{flex:none}
+.tb.med{background:var(--sage-d);color:#fff}
+.tb.med[aria-pressed=true]{background:var(--paper);color:var(--sage-d);border:3px solid var(--sage-d)}
+.tb.call{background:var(--plum);color:#fff}
+.tb.help{background:var(--paper);color:var(--alert);border:3px solid var(--alert);position:relative;overflow:hidden}
+.tb.help .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--alert);opacity:.15}
+.caption{font-size:.9rem;color:var(--muted);text-align:center;margin-top:12px}
+.sos{position:fixed;inset:auto 20px 20px auto;max-width:360px;background:var(--alert);color:#fff;border-radius:18px;padding:16px 18px;display:none;box-shadow:0 0 0 4px #fff}
+.sos.on{display:block}
+@media (max-width:1080px){.layout{grid-template-columns:1fr}.tablet-col{position:static;justify-self:center}.cols{grid-template-columns:1fr}}
+@media (max-width:560px){.status{grid-template-columns:1fr}.ts .clock{font-size:3.2rem}.tb{font-size:1.2rem;min-height:76px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html data-ux-project="clausewise" lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clausewise — Master Services Agreement</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/projects/clausewise.css">
+<link rel="stylesheet" href="../../css/shared/shell.css">
+</head>
+<body>
+<header class="top">
+  <div class="logo"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M5 2h11l5 5v17H5z" fill="none" stroke="#14171F" stroke-width="2"/><path d="M9 12h8M9 16h5" stroke="#2346D8" stroke-width="2.5"/></svg>Clausewise</div>
+  <div class="doc-t"><b>Master Services Agreement</b><small>Atlas Logistics SARL ↔ Nour Bakery Co. · v3 from Atlas · received today 09:14</small></div>
+  <div class="right"><button class="btn">Share</button><button class="btn pri" id="signbtn">Ready to sign</button></div>
+</header>
+<nav class="pipe" aria-label="Deal stage"><span class="d"><i>✓</i>Draft</span><hr><span class="d"><i>✓</i>Your review</span><hr><span class="c" aria-current="step"><i>3</i>Negotiation · round 2</span><hr><span><i>4</i>Ready to sign</span><hr><span><i>5</i>Signed</span></nav>
+
+<div class="ws">
+  <aside class="outline" aria-label="Contract outline">
+    <h2>Risk overview</h2>
+    <div class="risk-sum"><div><b style="color:var(--hi)" id="n-hi">2</b><small>High</small></div><div><b style="color:var(--md)">2</b><small>Medium</small></div><div><b style="color:var(--lo)">6</b><small>Standard</small></div></div>
+    <h2>Clauses</h2>
+    <ul class="ol" id="ol"></ul>
+  </aside>
+
+  <main class="docwrap" id="docwrap">
+    <div class="mode"><div class="seg" role="group" aria-label="View"><button aria-pressed="true" data-m="track">Tracked changes</button><button aria-pressed="false" data-m="clean">Clean</button></div></div>
+    <article id="doc">
+      <h1>Master Services Agreement</h1>
+      <p class="parties">Between <b>Atlas Logistics SARL</b> ("Provider") and <b>Nour Bakery Co.</b> ("Client"). Effective 1 January 2027.</p>
+      <div class="cl" id="c1"><h3>1. Services</h3>Provider will deliver chilled goods from the Client's bakery to up to 40 retail points per day, as listed in Schedule A.</div>
+      <div class="cl" id="c2"><h3>2. Term</h3>This Agreement runs for <mark data-k="c2">36 months and renews automatically for further 36-month periods unless either party gives 180 days' written notice</mark>.</div>
+      <div class="cl" id="c3"><h3>3. Fees and payment</h3>Client pays the fees in Schedule B within <mark data-k="c3">15 days</mark> of invoice. Provider may adjust fees once per year in line with the published fuel index.</div>
+      <div class="cl" id="c4"><h3>4. Service levels</h3>Provider will meet 97% on-time delivery each month. If it does not, Client receives a credit of 2% of that month's fees.</div>
+      <div class="cl" id="c5"><h3>5. Liability</h3>Provider's total liability under this Agreement is limited to <mark data-k="c5">the fees paid in the one (1) month before the claim</mark>, and excludes spoiled goods.</div>
+      <div class="cl" id="c6"><h3>6. Confidentiality</h3>Each party keeps the other's business information confidential during the term and for three years after.</div>
+      <div class="cl" id="c7"><h3>7. Termination</h3>Either party may end this Agreement for material breach not fixed within 30 days of written notice. <mark data-k="c7">Client pays an early termination fee equal to six months of fees</mark>.</div>
+      <div class="cl" id="c8"><h3>8. Insurance</h3>Provider keeps goods-in-transit insurance of at least TND 500,000.</div>
+      <div class="cl" id="c9"><h3>9. Governing law</h3>Tunisian law applies. Disputes go to the courts of Tunis.</div>
+      <div class="cl" id="c10"><h3>10. Signatures</h3>Signed by authorised representatives of each party.</div>
+    </article>
+  </main>
+
+  <aside class="ai" aria-label="Analysis">
+    <section class="summary"><h2>In plain words</h2><p>Atlas delivers your goods daily for 3 years. <b>Four points need your attention</b>: it renews itself for another 3 years, you pay fast, Atlas pays almost nothing if it spoils your goods, and leaving early costs 6 months of fees.</p></section>
+    <div id="cards"></div>
+    <section><h2>Thread with Atlas · clause 5</h2>
+      <div class="thread" id="thread">
+        <div class="msg"><span class="av" style="background:#3E5566">KB</span><div><p>Our insurer caps us. One month is market standard for us.</p><small>Karim B. · Atlas legal · 09:20</small></div></div>
+        <div class="msg"><span class="av" style="background:#2346D8">YN</span><div><p>A single bad week of chilled loads costs us more than a month of fees. Can we meet at 12 months and include spoilage?</p><small>You · 09:41</small></div></div>
+      </div>
+      <form class="reply" id="reply"><input aria-label="Reply" placeholder="Reply to Atlas…"><button class="btn sm pri">Send</button></form>
+    </section>
+    <p class="disc">Clausewise explains and suggests; it is not legal advice. For contracts above TND 100,000 we recommend a review by a partner lawyer (from TND 180).</p>
+  </aside>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlg-h">
+  <h2 id="dlg-h">Sign the agreement</h2>
+  <p id="dlg-p">Draw your signature below. Both parties receive a sealed PDF with a full change history.</p>
+  <canvas class="sigpad" id="pad" width="400" height="120" aria-label="Signature pad"></canvas>
+  <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" id="dlgc">Cancel</button><button class="btn pri" id="dlgs">Sign as Yasmine Nour</button></div>
+</dialog>
+<script src="../../js/projects/clausewise.js"></script>
+<script src="../../js/data/projects.js"></script>
+<script src="../../js/components/shell.js"></script>
+<script src="../../js/enhancements/clausewise.js"></script>
+</body>
+</html>

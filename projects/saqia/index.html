@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html data-ux-project="saqia" lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saqia — ساقية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&family=Noto+Sans+Arabic:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/projects/saqia.css">
+<link rel="stylesheet" href="../../css/shared/shell.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+</head>
+<body>
+<div class="page">
+  <div class="intro">
+    <div class="brand">
+      <svg width="58" height="58" viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="26" fill="#EFE4CF" stroke="#1E1A14" stroke-width="3"/><circle cx="29" cy="29" r="6" fill="#1E1A14"/><g stroke="#1E1A14" stroke-width="3"><path d="M29 3v52M3 29h52M10.6 10.6l36.8 36.8M47.4 10.6 10.6 47.4"/></g><path d="M22 50q7 6 14 0" fill="#1F5673"/></svg>
+      <div><h1 data-t="name">ساقية</h1><p data-t="tag">مخطط ري يعمل بدون إنترنت للفلاحين الصغار</p></div>
+    </div>
+    <div class="lang" role="group" aria-label="Language"><button aria-pressed="true" data-l="ar">العربية</button><button aria-pressed="false" data-l="en">English</button></div>
+  </div>
+
+  <section class="phone" aria-label="Farmer app">
+    <div class="status"><span>06:12</span><span class="off"><i aria-hidden="true"></i><span data-t="offline">بدون إنترنت · آخر مزامنة 05:40</span></span></div>
+    <div class="screen">
+      <div class="decide" aria-live="polite">
+        <div class="q" data-t="q">نسقي اليوم؟</div>
+        <div class="ans"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6C22 22 14 31 14 42a18 18 0 0 0 36 0C50 31 42 22 32 6z" fill="#fff" stroke="#1E1A14" stroke-width="3"/><path d="M24 44a8 8 0 0 0 8 8" stroke="#1F5673" stroke-width="3" fill="none"/></svg><div><b id="mins">40</b><span data-t="min"> دقيقة</span></div></div>
+        <div class="plot"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 28V14" stroke="#4F6B2D" stroke-width="3"/><circle cx="15" cy="10" r="8" fill="#4F6B2D" stroke="#1E1A14" stroke-width="2"/></svg><span id="plotname" data-t="p2">القطعة 2 · الزيتون الكبير</span></div>
+      </div>
+      <div class="bigbtns">
+        <button class="big go" id="start"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="#fff" stroke-width="3"/><path d="M16 12l12 8-12 8z" fill="#fff"/></svg><span data-t="start">ابدأ الري</span></button>
+        <button class="big" id="skip"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 26a10 10 0 0 1 2-19 12 12 0 0 1 22 4 8 8 0 0 1 0 15" fill="none" stroke="#1E1A14" stroke-width="3"/><path d="M14 30l-2 6M22 30l-2 6M30 30l-2 6" stroke="#1F5673" stroke-width="3"/></svg><span data-t="rain">مطر · أجّل</span></button>
+      </div>
+      <div class="voice" id="voice"><button aria-label="Listen to advice" id="vbtn"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M5 10h5l7-6v20l-7-6H5z" fill="#fff" stroke="#1E1A14" stroke-width="2"/><path d="M20 9a7 7 0 0 1 0 10" stroke="#fff" stroke-width="2.5" fill="none"/></svg></button><div><b data-t="listen">اسمع النصيحة</b><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div></div>
+      <div>
+        <b data-t="week" style="display:block;margin-bottom:8px">ماء الأسبوع</b>
+        <div class="week" id="week" role="list"></div>
+      </div>
+    </div>
+    <nav class="tabbar" aria-label="App">
+      <button aria-current="page"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 3C9 11 6 15 6 19a8 8 0 0 0 16 0c0-4-3-8-8-16z" fill="#1F5673" stroke="#1E1A14" stroke-width="2"/></svg><span data-t="t1">اليوم</span></button>
+      <button><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="7" width="22" height="16" fill="#4F6B2D" stroke="#1E1A14" stroke-width="2"/><path d="M3 15h22M14 7v16" stroke="#1E1A14" stroke-width="2"/></svg><span data-t="t2">أرضي</span></button>
+      <button><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="9" y="3" width="10" height="22" rx="2" fill="#EFE4CF" stroke="#1E1A14" stroke-width="2"/><rect x="9" y="13" width="10" height="12" fill="#1F5673"/></svg><span data-t="t3">البئر</span></button>
+      <button><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="10" cy="11" r="4" fill="#A0522D" stroke="#1E1A14" stroke-width="2"/><circle cx="19" cy="11" r="4" fill="#C9A227" stroke="#1E1A14" stroke-width="2"/><path d="M3 24c1-5 4-7 7-7s6 2 7 7M14 24c1-5 3-7 5-7s5 2 6 7" fill="none" stroke="#1E1A14" stroke-width="2"/></svg><span data-t="t4">التعاونية</span></button>
+    </nav>
+  </section>
+
+  <div class="side">
+    <section class="panel" aria-labelledby="f-h">
+      <header><h2 id="f-h" data-t="farmh">رطوبة التربة · مزرعة عمّ الهادي، القيروان</h2><span class="pill lite" data-t="sensors">3 مستشعرات · قراءة كل ساعة</span></header>
+      <div class="field3d">
+        <div class="plots" role="group" aria-label="Plots" id="plots"></div>
+        <canvas id="farm" role="img" aria-label="3D view of the farm. Plot 2 is driest."></canvas>
+        <div class="scale" aria-hidden="true"><span><i style="background:#1F5673"></i><span data-t="wet">رطبة</span></span><span><i style="background:#6E8C4A"></i><span data-t="okk">كافية</span></span><span><i style="background:#C9A227"></i><span data-t="dryy">جافة</span></span></div>
+      </div>
+    </section>
+    <section class="panel" aria-labelledby="c-h">
+      <header><h2 id="c-h" data-t="coop">تعاونية الوسلاتية · الحصة المشتركة</h2><span class="pill warn" data-t="limit">الحصة: 62% مستعملة</span></header>
+      <div class="coop">
+        <div class="well"><div class="tank" aria-label="Well level 38 percent"><i></i><b>38%</b></div><div><b data-t="wellh" style="font-size:20px">البئر الجماعي</b><p data-t="wellp">مستوى منخفض. الري المسائي لكل الأعضاء هذا الأسبوع.</p><div class="sms" style="margin-top:12px" data-t="smsx">رسالة SMS: «ق2 40د صباح. مطر الخميس»</div></div></div>
+        <ul class="farms">
+          <li><span class="av">ه</span><div><b data-t="f1">الهادي · 4 قطع</b><div style="font-size:14px" data-t="f1s">زيتون · ري بالتنقيط</div></div><span class="pill ok" data-t="ok">في الحصة</span></li>
+          <li><span class="av">ف</span><div><b data-t="f2">فاطمة · 2 قطع</b><div style="font-size:14px" data-t="f2s">نخيل · بدون هاتف ذكي</div></div><span class="pill lite">SMS</span></li>
+          <li><span class="av">م</span><div><b data-t="f3">محمد · 3 قطع</b><div style="font-size:14px" data-t="f3s">زيتون ولوز</div></div><span class="pill warn" data-t="over">+12% فوق الحصة</span></li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</div>
+<script src="../../js/projects/saqia.js"></script>
+<script src="../../js/data/projects.js"></script>
+<script src="../../js/components/shell.js"></script>
+<script src="../../js/enhancements/saqia.js"></script>
+</body>
+</html>

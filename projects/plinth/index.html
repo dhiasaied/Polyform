@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html data-ux-project="plinth" lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plinth — Spatial design review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/projects/plinth.css">
+<link rel="stylesheet" href="../../css/shared/shell.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="scene" role="img" aria-label="3D model of the Rue Lafayette housing block on a plinth, in a review room"></canvas>
+<div class="pins" id="pins"></div>
+<div class="gaze" id="gaze" aria-hidden="true"></div>
+
+<header class="pnl head">
+  <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="3" y="16" width="20" height="7" fill="#222"/><rect x="7" y="3" width="12" height="13" fill="none" stroke="#222" stroke-width="2"/></svg>
+  <h1>Rue Lafayette Housing · Review 6</h1>
+  <span class="live"><i></i>Live · 24 min</span>
+  <div class="avs" aria-label="In the room: Amira (architect), Jonas (client), Mei (structural)"><span style="background:#7A1F2B">AM</span><span style="background:#3E5566">JO</span><span style="background:#6E6A63">ME</span></div>
+</header>
+
+<aside class="pnl left" aria-labelledby="n-h">
+  <h2 id="n-h">Annotations</h2>
+  <p class="sub">Look at a spot and pinch to drop a note. Click a note to fly to it.</p>
+  <ul class="notes" id="notes"></ul>
+</aside>
+
+<aside class="pnl right" aria-labelledby="m-h">
+  <h2 id="m-h">Facade material</h2>
+  <p class="sub">Swap live. Cost updates with the quantity take-off.</p>
+  <div class="mats" id="mats" role="group" aria-label="Facade material"></div>
+  <div class="vers" role="group" aria-label="Design version"><button aria-pressed="false" data-v="5">v5 · 6 floors</button><button aria-pressed="true" data-v="6">v6 · 7 floors</button></div>
+  <div class="cost"><span>Facade estimate</span><b id="cost">€1.84 M</b></div>
+</aside>
+
+<nav class="pnl orn" aria-label="Tools">
+  <button aria-pressed="true" data-t="orbit"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>Orbit</button>
+  <button aria-pressed="false" data-t="note"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s-7-7-7-12a7 7 0 0 1 14 0c0 5-7 12-7 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.5" fill="currentColor"/></svg>Annotate</button>
+  <button aria-pressed="false" data-t="section"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 13h16" stroke="currentColor" stroke-width="2.5"/></svg>Section</button>
+  <button aria-pressed="false" data-t="sun"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2" stroke="currentColor" stroke-width="1.8"/></svg>Sun 16:00</button>
+  <button aria-pressed="false" data-t="scale"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 21 3M7 21v-4M3 17h4M17 3v4h4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>1:1 walk-in</button>
+</nav>
+<div class="hint" aria-hidden="true"><span><b>Look</b> to target</span><span><b>Pinch</b> to select</span><span><b>Pinch + drag</b> to orbit</span></div>
+
+<div class="pnl addform" id="addform" role="dialog" aria-labelledby="af-h">
+  <h2 id="af-h" style="font-size:24px">New annotation</h2>
+  <textarea id="aftxt" aria-label="Note">Can we push the balcony line back 40 cm here?</textarea>
+  <div class="row"><button class="b" id="afc">Cancel</button><button class="b k" id="afs">Pin note</button></div>
+</div>
+
+<script src="../../js/projects/plinth.js"></script>
+<script src="../../js/data/projects.js"></script>
+<script src="../../js/components/shell.js"></script>
+</body>
+</html>
