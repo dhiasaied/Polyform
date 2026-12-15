@@ -10,29 +10,6 @@
 
 ---
 
-## Table of Contents
-
-1. [Overview](#overview)
-2. [Project Objectives](#project-objectives)
-3. [Features](#features)
-4. [Technologies Used](#technologies-used)
-5. [UI/UX Design](#uiux-design)
-6. [Project Architecture](#project-architecture)
-7. [Installation](#installation)
-8. [Getting Started](#getting-started)
-9. [Project Structure](#project-structure)
-10. [Configuration](#configuration)
-11. [Screenshots & Preview](#screenshots--preview)
-12. [Video Presentation](#video-presentation)
-13. [Performance & Optimization](#performance--optimization)
-14. [Responsive Design](#responsive-design)
-15. [Security](#security)
-16. [Future Improvements](#future-improvements)
-17. [Author](#author)
-18. [License](#license)
-
----
-
 ## Overview
 
 The **UI/UX Concept Collection** is a static website that brings nine product concepts together under a single home page. Each concept is a working, interactive prototype for a fictional company in a different industry, from hospital operations and fintech to agriculture, automotive and legal tech.
@@ -284,19 +261,13 @@ The home page, search and navigation update automatically.
 
 ## Screenshots & Preview
 
-The repository does not include screenshots yet. To add them, save images to `assets/images/` and reference them here, for example:
-
-```markdown
-![Home page](assets/images/home.png)
-```
-
-To preview the site, run it locally as described in [Getting Started](#getting-started).
+Screenshots have not been added to this repository yet. To preview the project, run it locally as described in [Getting Started](#getting-started).
 
 ---
 
 ## Video Presentation
 
-No video presentation is included with the project at this time. When one is recorded, link it in this section.
+No video presentation is currently available for this project.
 
 ---
 
@@ -341,18 +312,14 @@ Every page adapts from large desktop screens down to small phones. The site was 
 - Add a dark theme for the home page and a print stylesheet for the concept pages.
 - Turn the simulated actions into real integrations where a concept moves toward production.
 
----
-
 ## Author
 
-**Dhia Eddine Saied**
+**Dhia Eddine Saied** - Full Stack Developer and UI/UX Designer
 
-UI/UX design and front-end development of the UI/UX Concept Collection.
-
----
+- GitHub: [@dhiasaied](https://github.com/dhiasaied)
+- LinkedIn: [saied-dhia](https://www.linkedin.com/in/saied-dhia/)
+- TikTok: [@devdhia](https://www.tiktok.com/@devdhia)
 
 ## License
 
-© 2026 Dhia Eddine Saied. All rights reserved.
-
-No open-source license is included with this project. Do not copy, modify or redistribute it without the author's permission.
+© Dhia Eddine Saied — All Rights Reserved.
