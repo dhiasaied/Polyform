@@ -60,7 +60,7 @@
     const pad = x => String(x).padStart(2, '0');
     const nav = document.createElement('nav');
     nav.className = 'ux-shell';
-    nav.setAttribute('aria-label', 'Concept collection');
+    nav.setAttribute('aria-label', 'Polyform');
     nav.innerHTML =
       `<a class="ux-home" href="${UIUX.homeHref}" data-ux-nav aria-label="All projects">` +
       `<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="6" height="6" fill="currentColor"/><rect x="9" y="1" width="6" height="6" fill="currentColor"/><rect x="1" y="9" width="6" height="6" fill="currentColor"/><rect x="9" y="9" width="6" height="6" fill="currentColor"/></svg>` +

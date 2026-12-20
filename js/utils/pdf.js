@@ -26,7 +26,7 @@
       '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>',
       '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>',
       `<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`,
-      `<< /Title (${escPdf(title || 'Report')}) /Producer (Concept Collection) >>`,
+      `<< /Title (${escPdf(title || 'Report')}) /Producer (Polyform) >>`,
       '<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>',
       '<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold /Encoding /WinAnsiEncoding >>'
     ];

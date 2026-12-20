@@ -1,4 +1,4 @@
-# UI/UX Concept Collection
+# Polyform
 
 > **Nine products, nine identities.** A curated collection of interactive UI/UX concepts, each designed as if for a different company, with its own palette, typography, components and interaction model.
 
@@ -35,7 +35,7 @@
 
 ## Overview
 
-The **UI/UX Concept Collection** is a static website that brings nine product concepts together under a single home page. Each concept is a working, interactive prototype for a fictional company in a different industry, from hospital operations and fintech to agriculture, automotive and legal tech.
+**Polyform** is a static website that brings nine product concepts together under a single home page. Each concept is a working, interactive prototype for a fictional company in a different industry, from hospital operations and fintech to agriculture, automotive and legal tech.
 
 The site is written in plain HTML, CSS and JavaScript. It needs no build step, no framework and no server-side code, and it runs either from a local web server or by opening `index.html` directly from disk.
 
@@ -66,7 +66,7 @@ The site is written in plain HTML, CSS and JavaScript. It needs no build step, n
 
 ## Features
 
-### Collection website
+### Polyform website
 
 - **Home page** listing all nine concepts as colour-coded cards, each showing its sector, product summary and four-colour palette.
 - **Instant search** across names, products and sectors, with a result count and an empty state. Press <kbd>/</kbd> to focus the search box and <kbd>Esc</kbd> to clear it.
@@ -172,7 +172,7 @@ No dependencies to install. You only need the project folder and a modern web br
 **Get the files:** copy or clone the project folder to your machine, then open a terminal in it:
 
 ```powershell
-cd path\to\Projets
+cd path\to\Polyform
 ```
 
 ---
@@ -214,7 +214,7 @@ Then visit `http://localhost:8000` (Python) or the address `serve` prints.
 ## Project Structure
 
 ```
-Projets/
+Polyform/
 ├── index.html                  # Home page
 ├── README.md
 ├── assets/
@@ -347,7 +347,7 @@ Every page adapts from large desktop screens down to small phones. The site was 
 
 **Dhia Eddine Saied**
 
-UI/UX design and front-end development of the UI/UX Concept Collection.
+UI/UX design and front-end development of Polyform.
 
 ---
 
